@@ -1,0 +1,579 @@
+@import "tailwindcss";
+
+/*
+ * ========================================================
+ * MINESWEEPER - WINDOWS XP CLONE
+ * ========================================================
+ * Pixel-perfect recreation of the classic Windows XP game
+ * 
+ * Author: CoipoNorte
+ * GitHub: https://github.com/CoipoNorte
+ * ========================================================
+ */
+
+/* ========== WINDOWS XP MINESWEEPER - PIXEL PERFECT CSS ========== */
+
+:root {
+  --xp-silver: #c0c0c0;
+  --xp-dark-silver: #808080;
+  --xp-white: #ffffff;
+  --xp-black: #000000;
+  --xp-bg: #ece9d8;
+  --xp-border-light: #ffffff;
+  --xp-border-dark: #808080;
+  --xp-border-darker: #404040;
+  --xp-cell-size: 24px;
+  --xp-highlight: #316ac5;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #3a6ea5 0%, #4a90d9 30%, #6bb04e 60%, #8cc63e 80%, #6bb04e 100%);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 8px;
+}
+
+@media (max-width: 600px) {
+  #root {
+    align-items: flex-start;
+    padding: 4px;
+  }
+}
+
+/* ========== XP WINDOW ========== */
+.xp-window {
+  background: var(--xp-bg);
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+/* ========== TITLE BAR ========== */
+.xp-titlebar {
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 20%, #0855dd 50%, #0568ef 85%, #1d90ff 95%, #5cb3ff 100%);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+  gap: 3px;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.xp-titlebar-icon {
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+
+.xp-titlebar-text {
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+  flex: 1;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.xp-titlebar-buttons { display: flex; gap: 2px; }
+
+.xp-titlebar-btn {
+  width: 21px; height: 21px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; cursor: pointer; color: white;
+  background: linear-gradient(180deg, #3c8ff7 0%, #1d6fe0 45%, #0e52b5 55%, #1a6ae8 100%);
+}
+.xp-titlebar-btn:hover {
+  background: linear-gradient(180deg, #5aa5ff 0%, #3580e8 45%, #1960c0 55%, #2a7af0 100%);
+}
+.xp-titlebar-btn.close {
+  background: linear-gradient(180deg, #e09c6e 0%, #d1623a 45%, #c1432a 55%, #d06a3f 100%);
+}
+.xp-titlebar-btn.close:hover {
+  background: linear-gradient(180deg, #f0ac7e 0%, #e1724a 45%, #d1533a 55%, #e07a4f 100%);
+}
+
+/* ========== MENU BAR ========== */
+.xp-menubar {
+  background: var(--xp-bg);
+  border-bottom: 1px solid var(--xp-border-dark);
+  display: flex;
+  height: 22px;
+  align-items: center;
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.xp-menu-item {
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--xp-black);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.xp-menu-item:hover, .xp-menu-item.active {
+  background: var(--xp-highlight);
+  color: white;
+}
+
+/* ========== DROPDOWN ========== */
+.xp-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid var(--xp-border-dark);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.25);
+  z-index: 1000;
+  min-width: 200px;
+  padding: 2px 0;
+}
+
+.xp-dropdown-item {
+  padding: 4px 24px 4px 28px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  white-space: nowrap;
+  color: #000;
+}
+.xp-dropdown-item:hover {
+  background: var(--xp-highlight);
+  color: white;
+}
+.xp-dropdown-item .check {
+  position: absolute;
+  left: 8px;
+  font-size: 10px;
+}
+.xp-dropdown-item .shortcut {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.5;
+}
+.xp-dropdown-item .desc {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.xp-dropdown-separator {
+  height: 1px;
+  background: #c0c0c0;
+  margin: 3px 2px;
+}
+
+/* ========== GAME AREA ========== */
+.xp-game-area {
+  margin: 5px;
+  border: 3px solid;
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  padding: 6px;
+  background: var(--xp-silver);
+  flex-shrink: 0;
+}
+
+/* ========== STATUS BAR (counters + smiley) ========== */
+.xp-status-bar {
+  border: 2px solid;
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  background: var(--xp-silver);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 5px;
+  margin-bottom: 6px;
+  height: 37px;
+}
+
+/* ========== LED COUNTER (SVG 7-seg) ========== */
+.xp-counter {
+  background: #000;
+  border: 1px solid;
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  display: flex;
+  padding: 1px;
+  height: 25px;
+  min-width: 41px;
+}
+
+/* ========== SMILEY BUTTON ========== */
+.xp-smiley-btn {
+  width: 28px;
+  height: 28px;
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  background: var(--xp-silver);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  padding: 0;
+}
+.xp-smiley-btn:active {
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  transform: scale(0.95);
+}
+
+/* ========== BOARD CONTAINER — zoom + scroll ========== */
+.board-scroll-area {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.board-scroller {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #c0c0c0 #ece9d8;
+}
+.board-scroller::-webkit-scrollbar { width: 14px; height: 14px; }
+.board-scroller::-webkit-scrollbar-track { background: #ece9d8; }
+.board-scroller::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+.board-scroller::-webkit-scrollbar-button { display: none; }
+
+/* ========== BOARD ========== */
+.xp-board {
+  border: 3px solid;
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 0;
+}
+
+.xp-row {
+  display: flex;
+  height: var(--xp-cell-size);
+}
+
+/* ========== CELL ========== */
+.xp-cell {
+  width: var(--xp-cell-size);
+  height: var(--xp-cell-size);
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  background: var(--xp-silver);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--xp-cell-size) * 0.6);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.xp-cell.pressed,
+.xp-cell:active:not(.revealed):not(.flagged):not(.questioned) {
+  border: 1px solid #c0c0c0;
+  border-left-color: #808080;
+  border-top-color: #808080;
+  background: var(--xp-silver);
+}
+
+.xp-cell.revealed {
+  border: 1px solid #808080;
+  border-color: #808080;
+  background: var(--xp-silver);
+  cursor: default;
+}
+.xp-cell.exploded {
+  background: #ff0000;
+  border: 1px solid #808080;
+}
+.xp-cell.wrong-flag {
+  border: 1px solid #808080;
+  background: var(--xp-silver);
+}
+
+/* Number colors — authentic Windows XP Minesweeper */
+.xp-cell .n1 { color: #0000ff; } /* blue */
+.xp-cell .n2 { color: #007b00; } /* green (darker) */
+.xp-cell .n3 { color: #ff0000; } /* red */
+.xp-cell .n4 { color: #00007b; } /* dark blue */
+.xp-cell .n5 { color: #7b0000; } /* maroon */
+.xp-cell .n6 { color: #007b7b; } /* teal */
+.xp-cell .n7 { color: #000000; } /* black */
+.xp-cell .n8 { color: #7b7b7b; } /* gray */
+
+.xp-cell .cell-icon {
+  font-size: calc(var(--xp-cell-size) * 0.55);
+  line-height: 1;
+}
+.xp-cell .cell-question {
+  color: #000;
+  font-weight: bold;
+  font-size: calc(var(--xp-cell-size) * 0.6);
+  line-height: 1;
+}
+
+/* ========== MINIMAP — external floating below window ========== */
+.minimap-external {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  padding: 6px 10px 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.minimap-canvas-wrap {
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 2px;
+  cursor: grab;
+  touch-action: none;
+}
+.minimap-canvas-wrap:active {
+  cursor: grabbing;
+}
+.minimap-canvas-wrap canvas {
+  display: block;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.minimap-viewport {
+  position: absolute;
+  border: 2px solid #ff3333;
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(255,0,0,0.6);
+  transition: left 0.05s linear, top 0.05s linear;
+}
+
+/* ========== ZOOM CONTROLS ========== */
+.zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 0;
+  background: var(--xp-silver);
+  border-top: 1px solid var(--xp-border-dark);
+}
+.zoom-bar button {
+  width: 22px; height: 22px;
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  background: var(--xp-bg);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  font-weight: bold;
+}
+.zoom-bar button:active {
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+}
+.zoom-bar span {
+  font-size: 10px;
+  min-width: 38px;
+  text-align: center;
+  color: #333;
+}
+
+/* ========== BOTTOM TOOLBAR (mobile) ========== */
+.mobile-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--xp-bg);
+  border-top: 1px solid var(--xp-border-dark);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.mobile-status-bar {
+  text-align: center;
+  font-size: 10px;
+  color: #555;
+  padding: 2px 4px;
+  background: var(--xp-bg);
+  border-top: 1px solid #d4d0c8;
+  flex-shrink: 0;
+}
+
+/* ========== DIALOGS / MODALS ========== */
+.xp-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.xp-dialog {
+  background: var(--xp-bg);
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.35);
+  min-width: 280px;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.xp-dialog-title {
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 20%, #0855dd 50%, #0568ef 85%, #1d90ff 95%, #5cb3ff 100%);
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.xp-dialog-close {
+  width: 18px; height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: linear-gradient(180deg, #e09c6e 0%, #d1623a 45%, #c1432a 55%, #d06a3f 100%);
+  color: white; font-size: 11px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+
+.xp-dialog-body {
+  padding: 12px 16px;
+  font-size: 12px;
+}
+
+.xp-dialog-footer {
+  padding: 8px 16px 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.xp-btn {
+  min-width: 75px;
+  height: 23px;
+  border: 2px solid;
+  border-color: var(--xp-border-light) var(--xp-border-dark) var(--xp-border-dark) var(--xp-border-light);
+  background: var(--xp-bg);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 8px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  white-space: nowrap;
+}
+.xp-btn:active {
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+}
+.xp-btn:focus {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+.xp-btn.active-tool {
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  background: #b8d0ea;
+}
+
+/* Radio & Checkbox */
+.xp-radio, .xp-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.xp-radio input, .xp-checkbox input {
+  margin: 2px 0 0 0;
+  accent-color: var(--xp-highlight);
+}
+
+/* Input XP */
+.xp-input {
+  border: 2px solid;
+  border-color: var(--xp-border-dark) var(--xp-border-light) var(--xp-border-light) var(--xp-border-dark);
+  background: white;
+  font-size: 11px;
+  padding: 1px 4px;
+  height: 22px;
+  width: 55px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Group box */
+.xp-group {
+  border: 1px solid var(--xp-border-dark);
+  padding: 14px 10px 10px;
+  margin: 8px 0;
+  position: relative;
+}
+.xp-group-label {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  background: var(--xp-bg);
+  padding: 0 4px;
+  font-size: 12px;
+}
