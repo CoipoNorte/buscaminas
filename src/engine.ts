@@ -188,6 +188,7 @@ export function toggleFlag(board: CellState[][], row: number, col: number): Cell
     cell.questioned = true;
   } else {
     cell.questioned = false;
+    cell.flagged = false;
   }
 
   return newBoard;
