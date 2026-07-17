@@ -48,7 +48,7 @@ function CellComponent({
   const handleMouseUp = (e: React.MouseEvent) => {
     if (gameOver) return;
     onPressEnd();
-    if (e.button === 2) { onFlag(row, col); return; }
+    if (e.button === 2) return;
     if (e.button === 1) { if (cell.revealed) onChord(row, col); return; }
     if (e.button === 0) {
       if (cell.revealed && cell.adjacentMines > 0) onChord(row, col);
