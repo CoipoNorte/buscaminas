@@ -7,7 +7,7 @@
 
 Una recreación pixel-perfect del clásico **Buscaminas de Windows XP** con soporte completo para desktop y móvil.
 
-![Screenshot](https://via.placeholder.com/600x400?text=Minesweeper+XP+Clone)
+![Screenshot](/public/view.jpeg)
 
 ## ✨ Características
 
